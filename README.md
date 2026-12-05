@@ -1,4 +1,4 @@
-# Shomoye Idris Mayowa — Portfolio
+# Shomoye Idris Mayowa - Portfolio
 
 A responsive, light-first personal portfolio for Data Analytics, Business Intelligence and Supply Chain Analytics. Built with HTML, CSS and vanilla JavaScript for GitHub Pages.
 
