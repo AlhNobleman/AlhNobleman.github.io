@@ -1,9 +1,19 @@
 (async () => {
   const config = window.PORTFOLIO_CONFIG || {};
+
   let projects = Array.isArray(window.PROJECTS) ? window.PROJECTS.slice() : [];
+  const sortProjects = (items) => {
+    const featured = Array.isArray(window.FEATURED_PROJECT_IDS) ? window.FEATURED_PROJECT_IDS : [];
+    return items.slice().sort((a, b) => {
+      const aFeatured = featured.includes(a.id) ? 1 : 0;
+      const bFeatured = featured.includes(b.id) ? 1 : 0;
+      if (aFeatured !== bFeatured) return bFeatured - aFeatured;
+      return (b.uploadedAt || 0) - (a.uploadedAt || 0);
+    });
+  };
   try {
     if (window.PORTFOLIO_PROJECTS_READY) {
-      projects = await window.PORTFOLIO_PROJECTS_READY;
+      projects = sortProjects(await window.PORTFOLIO_PROJECTS_READY);
       window.PROJECTS = projects;
     }
   } catch (error) {
@@ -105,7 +115,7 @@
 
   function renderProjects() {
     if (!grid) return;
-    const visible = projects.filter((project) => {
+    const visible = sortProjects(projects).filter((project) => {
       const categoryMatch = activeCategory === "All Projects" || categoryFor(project) === activeCategory;
       const haystack = [project.title, project.description, project.category, ...(project.tools || []), ...(project.skills || [])].join(" ").toLowerCase();
       return categoryMatch && haystack.includes(searchTerm);
