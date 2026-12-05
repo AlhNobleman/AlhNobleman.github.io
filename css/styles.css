@@ -2,3 +2,7 @@
 .brand-logo-mark{width:38px;height:38px;object-fit:contain;display:block;flex-shrink:0}.brand-footer .brand-logo-mark{width:38px;height:38px}@media(max-width:430px){.brand-logo-mark{width:34px;height:34px}}
 
 .brand-logo-full{display:block;width:112px;height:auto;max-height:58px;object-fit:contain;flex-shrink:0}.brand-footer .brand-logo-full{width:112px;max-height:58px}
+
+
+/* Justify paragraph and list copy throughout the portfolio sections. */
+.section p, .dialog-content p, .dialog-content li { text-align: justify; text-justify: inter-word; }
