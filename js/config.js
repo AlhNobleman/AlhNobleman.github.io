@@ -6,7 +6,7 @@ window.PORTFOLIO_CONFIG = {
   linkedin: "https://www.linkedin.com/in/idris-shomoye/",
   x: "https://x.com/Shomoye_",
   youtube: "https://www.youtube.com/@DATAWITHSHOMOYE",
-  cvUrl: "" // Add your CV PDF to assets/cv/ then enter its relative path here.
+  cvUrl: "assets/cv/Idris_Shomoye_General_Purpose_CV.pdf" // Upload the PDF to this exact path in the repository.
 };
 
 window.CERTIFICATIONS = [
