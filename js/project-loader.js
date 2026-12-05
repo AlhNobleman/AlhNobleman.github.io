@@ -158,7 +158,7 @@ window.PORTFOLIO_PROJECTS_READY = (async function () {
         candidate ? repoUrl(candidate, true) : projectUrl;
       const label = category === "Visualization" && tools.includes("Tableau") ? "Tableau / Visualization" : category;
       additions.push({
-        id: slug(folder) + "-" + slug(category), title: title + " — " + label, category: category,
+        id: slug(folder) + "-" + slug(category), title: title + " - " + label, category: category,
         year: "Auto-added", description: "The " + label + " workstream from the " + title + " end-to-end project.",
         tools: category === "Visualization" ? tools.filter(function (tool) { return tool === "Tableau" || tool === "Python"; }) : [category],
         skills: [category + " analysis", "Project documentation"],
