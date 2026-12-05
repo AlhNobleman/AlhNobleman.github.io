@@ -114,9 +114,12 @@ window.PORTFOLIO_PROJECTS_READY = (async function () {
       if (alreadyListed) continue;
       const matches = {
         "Excel": /\.(xlsx|xlsm|xls)$/, "SQL": /\.sql$/, "Power BI": /\.pbix$/,
-        "Visualization": /\.(twb|twbx|png|jpe?g|webp)$/, "Others": /.*/
+        "Visualization": /\.(twb|twbx|py)$/, "Others": /.*/
       };
-      const candidate = files.find(function (path) { return matches[category].test(path.toLowerCase()); });
+      let candidate = files.find(function (path) { return matches[category].test(path.toLowerCase()); });
+      if (!candidate && category === "Visualization") {
+        candidate = files.find(function (path) { return /\.(png|jpe?g|webp)$/i.test(path); });
+      }
       const nested = candidate ? candidate.slice(0, candidate.lastIndexOf("/")) : folder;
       const componentUrl = candidate && nested !== folder ? repoUrl(nested, false) :
         candidate ? repoUrl(candidate, true) : projectUrl;
