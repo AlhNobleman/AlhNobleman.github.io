@@ -42,6 +42,39 @@ window.PORTFOLIO_PROJECTS_READY = (async function () {
     catch (error) { return ""; }
   }
 
+
+  // Use the latest commit touching each folder as its latest GitHub update date.
+  const dateCacheKey = "portfolio-project-dates-v1";
+  let dateCache = {};
+  try { dateCache = JSON.parse(localStorage.getItem(dateCacheKey) || "{}"); } catch (error) {}
+  const now = Date.now();
+  const projectDates = {};
+  await Promise.all(folders.map(async function (folder) {
+    const cached = dateCache[folder];
+    if (cached && now - cached.checkedAt < 21600000) {
+      projectDates[folder] = cached.date;
+      return;
+    }
+    try {
+      const response = await fetch(api + "/commits?path=" + encodeURIComponent(folder) + "&per_page=1", {
+        headers: { Accept: "application/vnd.github+json" }
+      });
+      if (!response.ok) throw new Error("Unable to read project commit date.");
+      const commits = await response.json();
+      const commit = commits[0] && commits[0].commit;
+      const date = commit && ((commit.committer && commit.committer.date) || (commit.author && commit.author.date));
+      projectDates[folder] = date || "";
+      dateCache[folder] = { date: projectDates[folder], checkedAt: now };
+    } catch (error) {
+      projectDates[folder] = cached ? cached.date : "";
+    }
+  }));
+  try { localStorage.setItem(dateCacheKey, JSON.stringify(dateCache)); } catch (error) {}
+
+  function folderFor(project) {
+    const path = referencedPath(project);
+    return path ? path.split("/")[0] : "";
+  }
   const additions = [];
   for (const folder of folders) {
     const files = entries.filter(function (item) {
@@ -139,5 +172,18 @@ window.PORTFOLIO_PROJECTS_READY = (async function () {
       });
     }
   }
-  return existing.concat(additions);
+
+  const allProjects = existing.concat(additions);
+  allProjects.forEach(function (project) {
+    const folder = folderFor(project);
+    project.uploadedAt = folder && projectDates[folder] ? (Date.parse(projectDates[folder]) || 0) : 0;
+  });
+  const featured = Array.isArray(window.FEATURED_PROJECT_IDS) ? window.FEATURED_PROJECT_IDS : [];
+  allProjects.sort(function (a, b) {
+    const aFeatured = featured.includes(a.id) ? 1 : 0;
+    const bFeatured = featured.includes(b.id) ? 1 : 0;
+    if (aFeatured !== bFeatured) return bFeatured - aFeatured;
+    return (b.uploadedAt || 0) - (a.uploadedAt || 0);
+  });
+  return allProjects;
 })();
