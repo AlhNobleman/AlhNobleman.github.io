@@ -183,11 +183,41 @@
   // Certifications are also centrally managed in js/config.js.
   const certContainer = $("#certification-list");
   const certifications = Array.isArray(window.CERTIFICATIONS) ? window.CERTIFICATIONS : [];
+  const certificateDialog = $("#certificate-dialog");
+  const certificatePreview = $("#certificate-preview-image");
+  const certificateTitle = $("#certificate-dialog-title");
+  const closeCertificateDialog = () => certificateDialog?.close();
+  $("#certificate-dialog-close")?.addEventListener("click", closeCertificateDialog);
+  certificateDialog?.addEventListener("click", (event) => {
+    if (event.target === certificateDialog) closeCertificateDialog();
+  });
+  certificatePreview?.addEventListener("contextmenu", (event) => event.preventDefault());
+  certificatePreview?.addEventListener("dragstart", (event) => event.preventDefault());
+
   if (certContainer) {
     certContainer.innerHTML = certifications.length ? certifications.map((cert) => {
-      const link = cert.verificationUrl ? `<a href="${cert.verificationUrl}" target="_blank" rel="noopener noreferrer" aria-label="Verify ${cert.name}"> ↗</a>` : "";
-      return `<article class="cert-card"><span class="cert-mark">CERT</span><div><h3>${cert.name}${link}</h3><p>${cert.issuer || ""}</p></div><span class="cert-date">${cert.date || ""}</span></article>`;
+      const verify = cert.verificationUrl
+        ? `<a class="cert-verify" href="${cert.verificationUrl}" target="_blank" rel="noopener noreferrer">Verify certificate ↗</a>`
+        : "";
+      return `<article class="cert-card">
+        <button class="cert-preview-button" type="button" data-certificate-id="${cert.id}" aria-label="View ${cert.name}">
+          <img src="${cert.image}" alt="${cert.name} preview" loading="lazy" draggable="false">
+          <span>View certificate</span>
+        </button>
+        <div class="cert-card-copy"><span class="cert-kicker">CERTIFICATION</span><h3>${cert.name}</h3><p>${cert.issuer || ""}</p><span class="cert-date">${cert.date || ""}</span>${verify}</div>
+      </article>`;
     }).join("") : "<p class='section-intro'>Certification details will be added here as they are verified.</p>";
+
+    $("[data-certificate-id]", certContainer).forEach((button) => {
+      button.addEventListener("click", () => {
+        const cert = certifications.find((item) => item.id === button.dataset.certificateId);
+        if (!cert || !certificateDialog || !certificatePreview || !certificateTitle) return;
+        certificateTitle.textContent = cert.name;
+        certificatePreview.src = cert.image;
+        certificatePreview.alt = cert.name + " full certificate preview";
+        certificateDialog.showModal();
+      });
+    });
   }
 
   renderFilters();
