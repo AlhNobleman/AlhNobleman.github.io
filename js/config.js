@@ -1,12 +1,12 @@
-/* Update these values to personalize links and contact details. Keep cvUrl empty until you upload your CV PDF. */
+/* Edit this file to update your profile links, CV, email and certifications. */
 window.PORTFOLIO_CONFIG = {
   name: "Shomoye Idris Mayowa",
-  email: "", // Add your professional email address
+  email: "", // Add your professional email address.
   github: "https://github.com/AlhNobleman",
-  linkedin: "https://www.linkedin.com/in/shomoye-idris/",
+  linkedin: "https://www.linkedin.com/in/idris-shomoye/",
   x: "https://x.com/Shomoye_",
   youtube: "https://www.youtube.com/@DATAWITHSHOMOYE",
-  cvUrl: "" // Example: "assets/Shomoye-Idris-CV.pdf"
+  cvUrl: "" // Upload your CV PDF to assets/ and enter its path, e.g. "assets/Shomoye-Idris-CV.pdf".
 };
 
 window.CERTIFICATIONS = [
@@ -14,6 +14,6 @@ window.CERTIFICATIONS = [
     name: "Google Cybersecurity Professional Certificate",
     issuer: "Google · Coursera",
     date: "2025",
-    verificationUrl: "" // Add your public certificate verification URL when available
+    verificationUrl: "" // Add the public certificate verification URL when available.
   }
 ];
