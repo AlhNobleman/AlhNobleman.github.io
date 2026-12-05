@@ -1,6 +1,14 @@
-(() => {
+(async () => {
   const config = window.PORTFOLIO_CONFIG || {};
-  const projects = Array.isArray(window.PROJECTS) ? window.PROJECTS : [];
+  let projects = Array.isArray(window.PROJECTS) ? window.PROJECTS.slice() : [];
+  try {
+    if (window.PORTFOLIO_PROJECTS_READY) {
+      projects = await window.PORTFOLIO_PROJECTS_READY;
+      window.PROJECTS = projects;
+    }
+  } catch (error) {
+    console.warn("Live project discovery failed; showing the saved portfolio catalogue.", error);
+  }
   const categories = ["Excel", "SQL", "Power BI", "Visualization", "Full Projects", "Others"];
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
