@@ -12,6 +12,7 @@ A responsive, light-first personal portfolio for Data Analytics, Business Intell
 ├── js/
 │   ├── config.js
 │   ├── main.js
+│   ├── project-loader.js
 │   └── projects.js
 └── assets/
     ├── cv/          # Optional CV PDF
@@ -28,31 +29,28 @@ A responsive, light-first personal portfolio for Data Analytics, Business Intell
 
 The CV buttons and email contact link stay hidden until you provide those details.
 
-## Add or edit projects
+## Project catalogue and automatic discovery
 
-All project cards and their detail views are managed in `js/projects.js`. Add a new object inside the `window.PROJECTS` array, separated from the previous object by a comma.
+The public repository [AlhNobleman/Data-Analytics-Portfolio](https://github.com/AlhNobleman/Data-Analytics-Portfolio) is the source of truth for completed analytics projects.
 
-Use one of these exact category values:
+The website has two sources of project cards:
 
-- `Excel`
-- `SQL`
-- `Power BI`
-- `Visualization`
-- `Full Projects`
-- `Others`
+- `js/projects.js` contains curated entries for the current projects, including their descriptions, screenshots, findings and links.
+- `js/project-loader.js` checks the source repository's top-level folders when the site loads. It reads each folder's README and inspects its files, then adds cards for new projects and detected tool workstreams that are not already listed.
 
-Each project can include:
+Each project folder is represented in **Full Projects**. Supported tools are also split into their own categories where detected:
 
-- `id`: unique identifier
-- `title`, `category`, `year`, `description`
-- `tools` and `skills`: arrays of labels
-- `overview`, `businessProblem`
-- `objectives`, `process`, `findings`, `recommendations`: arrays of strings
-- `image`: relative path to a screenshot, e.g. `assets/projects/sales-dashboard.png`
-- `repository`: GitHub repository URL
-- `liveUrl`: optional live demo URL
+- **Excel:** `.xlsx`, `.xlsm`, `.xls` files
+- **SQL:** `.sql` files
+- **Power BI:** `.pbix` files
+- **Visualization:** Tableau `.twb` / `.twbx` files, and Python visualization work described in the README
+- **Others:** projects where no supported tool is identified
 
-For a dashboard screenshot, upload an optimized PNG or JPG to `assets/projects/` and enter its relative path in the project's `image` field. If no image is supplied, the site displays a generated visual placeholder. Only publish findings and recommendations that your actual project supports.
+To publish a new project, create a new folder in the source repository, add a descriptive `README.md` and commit the project files to `main`. Use descriptive filenames and include a dashboard screenshot where possible. The scanner detects supported files and uses the README to build a basic description; the curated catalogue can be updated later when a project needs a more detailed overview, findings, recommendations, a custom preview or a live demo.
+
+See [PORTFOLIO_PUBLISHING_GUIDE.md](https://github.com/AlhNobleman/Data-Analytics-Portfolio/blob/main/PORTFOLIO_PUBLISHING_GUIDE.md) for the folder structure and publishing instructions.
+
+If GitHub's public API is unavailable, the website falls back to the saved catalogue in `js/projects.js`. New folders cannot be discovered during that fallback.
 
 ## Add a certification
 
