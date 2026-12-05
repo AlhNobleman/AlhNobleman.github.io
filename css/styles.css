@@ -43,3 +43,8 @@
 #project-filters{display:flex!important;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;visibility:visible;opacity:1}
 #project-filters .filter-button{display:inline-flex;align-items:center;white-space:nowrap;flex:0 0 auto}
 @media(max-width:760px){.project-toolbar{display:flex;flex-direction:column;align-items:stretch;gap:12px}#project-filters{width:100%;max-width:100%;overflow-x:auto;flex-wrap:nowrap;padding:2px 0 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}#project-filters .filter-button{font-size:10px;padding:7px 9px}.search-wrap{width:100%;min-width:0}}
+
+
+/* Improve tap targeting for category filters on touch devices. */
+#project-filters{position:relative;z-index:2;pointer-events:auto}
+#project-filters .filter-button{position:relative;z-index:1;pointer-events:auto;touch-action:manipulation;cursor:pointer}
