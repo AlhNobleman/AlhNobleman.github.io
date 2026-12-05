@@ -19,7 +19,7 @@
   } catch (error) {
     console.warn("Live project discovery failed; showing the saved portfolio catalogue.", error);
   }
-  const categories = ["Excel", "SQL", "Power BI", "Visualization", "Full Projects", "Others"];
+  const categories = ["Full Projects", "Excel", "Power BI", "SQL", "Visualization", "Others"];
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
@@ -94,7 +94,7 @@
 
   function renderFilters() {
     if (!filtersEl) return;
-    const labels = ["All Projects", ...categories];
+    const labels = ["Full Projects", "Excel", "Power BI", "SQL", "Visualization", "All Projects", "Others"];
     filtersEl.innerHTML = labels.map((category) => {
       const active = category === activeCategory;
       return `<button class="filter-button${active ? " active" : ""}" type="button" data-category="${category}" aria-pressed="${active}">${category}<span class="filter-count">${countFor(category)}</span></button>`;
