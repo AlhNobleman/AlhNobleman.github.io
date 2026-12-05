@@ -15,4 +15,41 @@ window.PROJECTS = [
   {id:"rfm-excel",title:"RFM Segmentation — Excel Cleaning",category:"Excel",year:"2026",description:"Excel workstream to recover missing customer fields, standardise transaction data and prepare a cleaned dataset for RFM analysis.",tools:["Microsoft Excel"],skills:["Data cleaning","Data validation","Formula-based data recovery"],overview:"Spreadsheet cleaning component of RFM Customer Segmentation.",businessProblem:"Source transactions contained missing and inconsistent customer and transaction fields.",objectives:["Improve completeness and consistency","Prepare data for SQL analysis"],process:["Used formulas and lookups to recover customer information","Standardised date and price formats","Investigated duplicate-detection issues"],findings:["README documents 511 rows missing customer identifiers or names and 956 missing email addresses before cleaning","README records a known limitation in early treatment of returns and cancellations"],recommendations:["Retain an audit trail for data recovery and investigate returns separately"],image:"https://raw.githubusercontent.com/AlhNobleman/Data-Analytics-Portfolio/main/RFM-CUSTOMER-SEGMENTATION/GALLERY/Clean-data-Snapshot.png",repository:"https://github.com/AlhNobleman/Data-Analytics-Portfolio/blob/main/RFM-CUSTOMER-SEGMENTATION/clean-retail-transactions.xlsx",liveUrl:""},
   {id:"rfm-sql",title:"RFM Customer Segmentation — SQL",category:"SQL",year:"2026",description:"SQL queries for customer-level recency, frequency and monetary analysis using CTEs, window functions and aggregations.",tools:["SQL","MySQL"],skills:["CTEs","Window functions","Aggregations","Customer segmentation"],overview:"SQL analysis component of RFM Customer Segmentation.",businessProblem:"Customer activity needs consistent RFM measures for segmentation.",objectives:["Calculate customer-level RFM measures","Apply documented segmentation rules","Prepare segment outputs for visualization"],process:["Used CTEs, window functions and aggregations","Applied recency and frequency threshold conditions","Prepared outputs for Tableau"],findings:["README reports 350 customers across four RFM segments and documents the threshold rules"],recommendations:["Test alternative thresholds and separately analyse returns and cancellations"],image:"",repository:"https://github.com/AlhNobleman/Data-Analytics-Portfolio/blob/main/RFM-CUSTOMER-SEGMENTATION/SQL-RFM_Analysis-Explanatory.sql",liveUrl:""},
   {id:"rfm-tableau",title:"RFM Customer Segmentation — Tableau",category:"Visualization",year:"2026",description:"Tableau dashboards showing customer segments, segment revenue and customer distribution, with supporting RFM and product detail.",tools:["Tableau Public"],skills:["Dashboard design","Customer segmentation visualization","Analytical storytelling"],overview:"Tableau dashboard component of RFM Customer Segmentation.",businessProblem:"Customer segments need to be communicated in a way that supports comparisons of segment size and value.",objectives:["Visualize customer segments","Present revenue and customer distribution","Provide supporting RFM detail"],process:["Built an executive summary dashboard","Built a supporting detail dashboard","Published interactive dashboards to Tableau Public"],findings:["README describes views for revenue by segment, customer count, RFM scatter plot, geography, product comparisons and RFM distributions"],recommendations:["Interpret dashboards alongside SQL methodology and data-cleaning notes"],image:"https://raw.githubusercontent.com/AlhNobleman/Data-Analytics-Portfolio/main/RFM-CUSTOMER-SEGMENTATION/GALLERY/RFM-Dashboard%20I.png",repository:"https://github.com/AlhNobleman/Data-Analytics-Portfolio/tree/main/RFM-CUSTOMER-SEGMENTATION/GALLERY",liveUrl:"https://public.tableau.com/views/RFMDASHBOARDI/Dashboard1?:language=en-US&:redirect=auth&:display_count=n"}
+,
+  {
+    id:"sales-analysis-report-power-bi",
+    title:"Sales Analysis Report — Power BI UI/UX",
+    category:"Power BI",
+    year:"2026",
+    description:"A Power BI report design exercise focused on modern dashboard UI/UX, layout, visual hierarchy and presenting sales information clearly.",
+    tools:["Power BI","Data Visualization","Dashboard UI/UX"],
+    skills:["Dashboard design","Visual storytelling","Report layout"],
+    overview:"A Power BI learning project focused on building a clean, modern report experience.",
+    businessProblem:"The primary focus is dashboard presentation: making information easier to scan and interpret through layout and visual hierarchy.",
+    objectives:["Practice modern dashboard UI/UX principles","Create a clear visual hierarchy","Explore a polished and consistent report layout"],
+    process:["Designed the report layout and visual structure in Power BI","Applied consistent styling and spacing","Refined the presentation of report elements"],
+    findings:["This is primarily a dashboard design exercise; analytical findings should be added only after the underlying analysis is verified."],
+    recommendations:["Continue testing the report with users and refine the layout based on how easily they can locate key information."],
+    image:"",
+    repository:"",
+    liveUrl:""
+  },
+  {
+    id:"sql-data-cleaning",
+    title:"Data Cleaning with SQL",
+    category:"SQL",
+    year:"2025",
+    description:"A SQL practice project focused on preparing data for analysis, with queries and techniques documented in a public GitHub repository.",
+    tools:["SQL","MySQL"],
+    skills:["Data cleaning","SQL querying","Data preparation"],
+    overview:"A practical SQL project demonstrating data-cleaning techniques and query-based preparation of a dataset.",
+    businessProblem:"Raw datasets can contain inconsistencies and quality issues that need to be addressed before reliable analysis.",
+    objectives:["Practice SQL data-cleaning techniques","Improve familiarity with querying and transforming data","Document the work in a version-controlled repository"],
+    process:["Reviewed the dataset and identified data-quality issues","Applied SQL cleaning operations","Organized the queries and project files in GitHub"],
+    findings:["Refer to the repository for the actual dataset, queries and project-specific results."],
+    recommendations:["Extend the project with documented validation checks and a concise before-and-after data-quality summary."],
+    image:"",
+    repository:"https://github.com/AlhNobleman/SQL-Projects/tree/main/DATA-CLEANING-SQL",
+    liveUrl:""
+  }
 ];
