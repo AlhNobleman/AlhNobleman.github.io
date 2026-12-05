@@ -5,7 +5,7 @@ window.PORTFOLIO_CONFIG = {
   github: "https://github.com/AlhNobleman",
   linkedin: "https://www.linkedin.com/in/idris-shomoye/",
   x: "https://x.com/Shomoye_",
-  youtube: "https://www.youtube.com/@DATAWITHSHOMOYE",
+  youtube: "https://www.youtube.com/@data_with_shomoye",
   cvUrl: "assets/cv/Idris_Shomoye_General_Purpose_CV.pdf" // Upload the PDF to this exact path in the repository.
 };
 
