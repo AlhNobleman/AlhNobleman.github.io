@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Shomoye leaf mark">
-  <g fill="#101f5b">
-    <path d="M60 8C38 27 38 48 60 68c22-20 22-41 0-60Z"/>
-    <path d="M52 66C26 46 10 49 5 51c8 25 24 35 47 25Z"/>
-    <path d="M68 66c26-20 42-17 47-15-8 25-24 35-47 25Z"/>
-    <path d="M56 63h8v30h-8z"/>
-  </g>
-  <path d="M9 99Q60 72 111 99" fill="none" stroke="#079447" stroke-width="7" stroke-linecap="round"/>
-</svg>
