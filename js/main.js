@@ -92,6 +92,17 @@
     ? projects.length
     : projects.filter((project) => categoryFor(project) === category).length;
 
+  // Delegate category clicks from the filter container so dynamically
+  // rendered buttons respond reliably to taps on mobile browsers.
+  filtersEl?.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-category]");
+    if (!button || !filtersEl.contains(button)) return;
+    event.preventDefault();
+    activeCategory = button.dataset.category;
+    renderFilters();
+    renderProjects();
+  });
+
   function renderFilters() {
     if (!filtersEl) return;
     const labels = ["Full Projects", "Excel", "Power BI", "SQL", "Visualization", "All Projects", "Others"];
@@ -99,11 +110,7 @@
       const active = category === activeCategory;
       return `<button class="filter-button${active ? " active" : ""}" type="button" data-category="${category}" aria-pressed="${active}">${category}<span class="filter-count">${countFor(category)}</span></button>`;
     }).join("");
-    $$("button", filtersEl).forEach((button) => button.addEventListener("click", () => {
-      activeCategory = button.dataset.category;
-      renderFilters();
-      renderProjects();
-    }));
+
   }
 
   function thumb(project) {
