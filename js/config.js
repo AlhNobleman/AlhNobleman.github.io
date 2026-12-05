@@ -11,21 +11,32 @@ window.PORTFOLIO_CONFIG = {
 
 window.CERTIFICATIONS = [
   {
+    id: "data-analyst-bootcamp-2026",
+    name: "Data Analyst Bootcamp 2026",
+    issuer: "Alexander Freberg",
+    date: "2026",
+    image: "assets/certificates/data-analyst-bootcamp-2026.jpg"
+  },
+  {
+    id: "nysc-certificate",
+    name: "Certificate of National Service",
+    issuer: "National Youth Service Corps",
+    date: "June 2025",
+    image: "assets/certificates/nysc-certificate.jpg"
+  },
+  {
+    id: "bsc-chemistry-ekiti-state-university",
+    name: "B.Sc. Chemistry - Second Class Honours (Upper Division)",
+    issuer: "Ekiti State University",
+    date: "20 February 2024",
+    image: "assets/certificates/bsc-chemistry-ekiti-state-university.jpg"
+  },
+  {
+    id: "google-cybersecurity",
     name: "Google Cybersecurity Professional Certificate",
     issuer: "Google · Coursera",
-    date: "2025",
-    verificationUrl: ""
-  },
-  {
-    name: "Data Analyst Bootcamp",
-    issuer: "",
-    date: "",
-    verificationUrl: ""
-  },
-  {
-    name: "National Youth Service Corps (NYSC) Discharge Certificate",
-    issuer: "NYSC",
-    date: "June 2025",
-    verificationUrl: ""
+    date: "23 July 2025",
+    image: "assets/certificates/google-cybersecurity.jpg",
+    verificationUrl: "https://coursera.org/verify/professional-cert/4CT0QA1PNN25"
   }
 ];
