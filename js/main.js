@@ -11,14 +11,10 @@
       return (b.uploadedAt || 0) - (a.uploadedAt || 0);
     });
   };
-  try {
-    if (window.PORTFOLIO_PROJECTS_READY) {
-      projects = sortProjects(await window.PORTFOLIO_PROJECTS_READY);
-      window.PROJECTS = projects;
-    }
-  } catch (error) {
-    console.warn("Live project discovery failed; showing the saved portfolio catalogue.", error);
-  }
+  // Render the saved project catalogue immediately. Live GitHub discovery
+  // is applied after the page is interactive, so a slow network request
+  // cannot leave the project section looking empty on first load.
+  const projectDiscovery = window.PORTFOLIO_PROJECTS_READY;
   const categories = ["Full Projects", "Excel", "Power BI", "SQL", "Visualization", "Others"];
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -229,4 +225,16 @@
 
   renderFilters();
   renderProjects();
+
+  if (projectDiscovery && typeof projectDiscovery.then === "function") {
+    projectDiscovery.then((discoveredProjects) => {
+      if (!Array.isArray(discoveredProjects)) return;
+      projects = sortProjects(discoveredProjects);
+      window.PROJECTS = projects;
+      renderFilters();
+      renderProjects();
+    }).catch((error) => {
+      console.warn("Live project discovery failed; keeping the saved portfolio catalogue.", error);
+    });
+  }
 })();
