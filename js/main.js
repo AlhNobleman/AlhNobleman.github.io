@@ -139,8 +139,13 @@
         </div>
       </article>`;
     }).join("");
-    $$("[data-project-id]", grid).forEach((button) => button.addEventListener("click", () => openProject(button.dataset.projectId)));
+    $("[data-project-id]", grid).forEach((button) => button.addEventListener("click", () => openProject(button.dataset.projectId)));
   }
+
+  // Paint the project catalogue as soon as the renderer is ready.
+  // Other page features must not be able to delay or prevent the first project view.
+  renderFilters();
+  renderProjects();
 
   searchInput?.addEventListener("input", (event) => {
     searchTerm = event.target.value.trim().toLowerCase();
@@ -222,9 +227,6 @@
       });
     });
   }
-
-  renderFilters();
-  renderProjects();
 
   if (projectDiscovery && typeof projectDiscovery.then === "function") {
     projectDiscovery.then((discoveredProjects) => {
