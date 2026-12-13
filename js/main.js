@@ -101,7 +101,7 @@
 
   function renderFilters() {
     if (!filtersEl) return;
-    const labels = ["Full Projects", "Excel", "Power BI", "SQL", "Visualization", "All Projects", "Others"];
+    const labels = ["Full Projects", "Excel", "Power BI", "SQL", "Visualization", "Others"];
     filtersEl.innerHTML = labels.map((category) => {
       const active = category === activeCategory;
       return `<button class="filter-button${active ? " active" : ""}" type="button" data-category="${category}" aria-pressed="${active}">${category}<span class="filter-count">${countFor(category)}</span></button>`;
