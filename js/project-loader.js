@@ -159,10 +159,10 @@ window.PORTFOLIO_PROJECTS_READY = (async function () {
             hasCategoryForFolder(additions, folder, category)) continue;
         const candidate = files.find(function (path) {
           const lower = path.toLowerCase();
-          if (category === "Excel") return /\\.(xlsx|xlsm|xls)$/.test(lower);
-          if (category === "SQL") return /\\.sql$/.test(lower);
-          if (category === "Power BI") return /\\.pbix$/.test(lower);
-          if (category === "Visualization") return /\\.(twb|twbx|py)$/.test(lower);
+          if (category === "Excel") return /\.(xlsx|xlsm|xls)$/.test(lower);
+          if (category === "SQL") return /\.sql$/.test(lower);
+          if (category === "Power BI") return /\.pbix$/.test(lower);
+          if (category === "Visualization") return /\.(twb|twbx|py)$/.test(lower);
           return false;
         });
         const label = category === "Visualization" && tools.includes("Tableau") ? "Tableau / Visualization" : category;
