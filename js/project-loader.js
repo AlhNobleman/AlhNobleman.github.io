@@ -62,6 +62,9 @@ window.PORTFOLIO_PROJECTS_READY = (async function () {
   // Keep the last successful discovery available if GitHub temporarily rate-limits
   // the visitor or the visitor is offline.
   let cachedProjects = readCache();
+  // Keep the folder list in the outer scope because the date-sorting stage
+  // runs after the discovery try/catch.
+  let folders = [];
   try {
     const response = await fetch(api + "/git/trees/main?recursive=1", {
       headers: { Accept: "application/vnd.github+json" },
@@ -71,7 +74,7 @@ window.PORTFOLIO_PROJECTS_READY = (async function () {
     const treeData = await response.json();
     if (treeData.truncated) throw new Error("GitHub returned an incomplete project listing.");
     const entries = Array.isArray(treeData.tree) ? treeData.tree : [];
-    const folders = Array.from(new Set(entries.filter(function (item) {
+    folders = Array.from(new Set(entries.filter(function (item) {
       return item.type === "tree" && item.path.indexOf("/") === -1;
     }).map(function (item) { return item.path; })).values()).filter(function (folder) {
       return folder.charAt(0) !== "." && !["assets", "screenshots", "images"].includes(folder.toLowerCase());
