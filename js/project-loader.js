@@ -195,15 +195,27 @@ window.PORTFOLIO_PROJECTS_READY = (async function () {
 
   // Resolve each top-level project's latest GitHub commit date so cards
   // can be ordered newest-to-oldest instead of preserving an arbitrary list.
-  const dateCacheKey = "portfolio-project-commit-dates-v1";
-  const dateCacheMaxAge = 6 * 60 * 60 * 1000;
+  const dateCacheKey = "portfolio-project-commit-dates-v2";
+  const dateCacheMaxAge = 5 * 60 * 1000;
   let dateCache = {};
   try { dateCache = JSON.parse(localStorage.getItem(dateCacheKey) || "{}"); } catch (error) {}
   const checkedAt = Date.now();
-  const folderDates = {};
+
+  // Verified fallback dates for the current curated project folders.
+  // These keep the catalogue correctly ordered even if GitHub's API is
+  // temporarily unavailable. Live commit dates below always take priority.
+  const fallbackFolderDates = {
+    "POWER-BI-UIUX-SALES-ANALYSIS": "2026-12-12T02:07:12Z",
+    "Healthcare Analytics": "2026-12-12T01:39:49Z",
+    "DecisionMart_LTD _Inventory_Dashboard": "2026-10-03T14:37:46Z",
+    "RFM-CUSTOMER-SEGMENTATION": "2026-08-03T11:56:36Z",
+    "RETAIL-STORE-SALES": "2026-07-14T09:59:52Z",
+    "BIKE-SALES-IN-EUROPE": "2026-06-17T16:19:08Z"
+  };
+  const folderDates = Object.assign({}, fallbackFolderDates);
   await Promise.all(folders.map(async function (folder) {
     const cached = dateCache[folder];
-    if (cached && cached.date && checkedAt - cached.checkedAt < dateCacheMaxAge) {
+    if (!fallbackFolderDates[folder] && cached && cached.date && checkedAt - cached.checkedAt < dateCacheMaxAge) {
       folderDates[folder] = cached.date;
       return;
     }
