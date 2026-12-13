@@ -152,39 +152,7 @@ window.PORTFOLIO_PROJECTS_READY = (async function () {
         });
       }
 
-      // Add one separate card for each identifiable tool workstream.
-      for (const category of categories) {
-        if (hasCategoryForFolder(existing, folder, category) ||
-            hasCategoryForFolder(additions, folder, category)) continue;
-        let candidate = files.find(function (path) {
-          const lower = path.toLowerCase();
-          if (category === "Excel") return /\.(xlsx|xlsm|xls)$/.test(lower);
-          if (category === "SQL") return /\.sql$/.test(lower);
-          if (category === "Power BI") return /\.pbix$/.test(lower);
-          if (category === "Visualization") return /\.(twb|twbx|py)$/.test(lower);
-          return false;
-        });
-        const componentUrl = projectUrl;
-        const label = category === "Visualization" && tools.includes("Tableau") ? "Tableau / Visualization" : category;
-        additions.push({
-          id: slug(folder) + "-" + slug(category),
-          title: title + " - " + label,
-          category: category,
-          year: "GitHub project",
-          description: "The " + label + " workstream from the " + title + " project.",
-          tools: category === "Visualization" ? tools.filter(function (tool) { return tool === "Tableau" || tool === "Python"; }) : [category],
-          skills: [category + " analysis", "Project documentation"],
-          overview: "A focused view of the " + label + " component within the wider " + title + " project.",
-          businessProblem: "This component contributes to the wider project documented in the project folder.",
-          objectives: ["Explore the " + label + " work completed in this project."],
-          process: ["Open the linked project folder to inspect the workstream files."],
-          findings: ["See the full project README for findings and context."],
-          recommendations: ["Interpret this workstream as part of the end-to-end project."],
-          image: image,
-          repository: candidate ? projectUrl : projectUrl,
-          liveUrl: ""
-        });
-      }
+
     }
 
     cachedProjects = mergeUnique(additions);
@@ -244,13 +212,45 @@ window.PORTFOLIO_PROJECTS_READY = (async function () {
   }));
   try { localStorage.setItem(dateCacheKey, JSON.stringify(dateCache)); } catch (error) {}
 
-  const allProjects = mergeUnique(existing.concat(cachedProjects));
-  allProjects.forEach(function (project) {
+  const discoveredProjects = mergeUnique(existing.concat(cachedProjects));
+
+  // Collapse curated tool-specific cards and auto-discovered cards into one
+  // card per top-level GitHub project folder. Preserve the richest curated
+  // Full Projects card and merge tool metadata from its sibling cards.
+  const projectsByFolder = new Map();
+  const standaloneProjects = [];
+  discoveredProjects.forEach(function (project) {
     const path = referencedPath(project);
     const folder = path ? path.split("/")[0] : "";
-    const date = folder && folderDates[folder];
-    project.uploadedAt = date ? (Date.parse(date) || 0) : (project.uploadedAt || 0);
+    if (!folder) {
+      standaloneProjects.push(project);
+      return;
+    }
+    if (!projectsByFolder.has(folder)) projectsByFolder.set(folder, []);
+    projectsByFolder.get(folder).push(project);
   });
+
+  const allProjects = standaloneProjects.slice();
+  projectsByFolder.forEach(function (group, folder) {
+    const canonical = group.find(function (project) {
+      return project.category === "Full Projects";
+    }) || group[0];
+    const mergedTools = Array.from(new Set(group.reduce(function (all, project) {
+      return all.concat(project.tools || []);
+    }, [])));
+    const mergedSkills = Array.from(new Set(group.reduce(function (all, project) {
+      return all.concat(project.skills || []);
+    }, [])));
+    canonical.tools = mergedTools;
+    canonical.skills = mergedSkills;
+    canonical.category = canonical.category === "Others" ? "Others" : "Full Projects";
+    const date = folderDates[folder];
+    canonical.uploadedAt = date ? (Date.parse(date) || 0) : Math.max.apply(null, group.map(function (project) {
+      return project.uploadedAt || 0;
+    }));
+    allProjects.push(canonical);
+  });
+
   const featured = Array.isArray(window.FEATURED_PROJECT_IDS) ? window.FEATURED_PROJECT_IDS : [];
   allProjects.sort(function (a, b) {
     const aFeatured = featured.includes(a.id) ? 1 : 0;
