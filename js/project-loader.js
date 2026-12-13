@@ -190,7 +190,52 @@ window.PORTFOLIO_PROJECTS_READY = (async function () {
     console.warn("Automatic GitHub project discovery failed; using saved discovered projects.", error);
   }
 
+  // Resolve each top-level project's latest GitHub commit date so cards
+  // can be ordered newest-to-oldest instead of preserving an arbitrary list.
+  const dateCacheKey = "portfolio-project-commit-dates-v1";
+  const dateCacheMaxAge = 6 * 60 * 60 * 1000;
+  let dateCache = {};
+  try { dateCache = JSON.parse(localStorage.getItem(dateCacheKey) || "{}"); } catch (error) {}
+  const checkedAt = Date.now();
+  const folderDates = {};
+  await Promise.all(folders.map(async function (folder) {
+    const cached = dateCache[folder];
+    if (cached && cached.date && checkedAt - cached.checkedAt < dateCacheMaxAge) {
+      folderDates[folder] = cached.date;
+      return;
+    }
+    try {
+      const commitResponse = await fetch(api + "/commits?path=" + encodeURIComponent(folder) + "&per_page=1", {
+        headers: { Accept: "application/vnd.github+json" },
+        cache: "no-store"
+      });
+      if (!commitResponse.ok) throw new Error("Could not read latest commit for " + folder);
+      const commits = await commitResponse.json();
+      const latestCommit = commits[0] && commits[0].commit;
+      const latestDate = latestCommit && (
+        (latestCommit.committer && latestCommit.committer.date) ||
+        (latestCommit.author && latestCommit.author.date)
+      );
+      if (latestDate) {
+        folderDates[folder] = latestDate;
+        dateCache[folder] = { date: latestDate, checkedAt: checkedAt };
+      } else if (cached && cached.date) {
+        folderDates[folder] = cached.date;
+      }
+    } catch (error) {
+      if (cached && cached.date) folderDates[folder] = cached.date;
+      console.warn("Could not refresh project date for " + folder, error);
+    }
+  }));
+  try { localStorage.setItem(dateCacheKey, JSON.stringify(dateCache)); } catch (error) {}
+
   const allProjects = mergeUnique(existing.concat(cachedProjects));
+  allProjects.forEach(function (project) {
+    const path = referencedPath(project);
+    const folder = path ? path.split("/")[0] : "";
+    const date = folder && folderDates[folder];
+    project.uploadedAt = date ? (Date.parse(date) || 0) : (project.uploadedAt || 0);
+  });
   const featured = Array.isArray(window.FEATURED_PROJECT_IDS) ? window.FEATURED_PROJECT_IDS : [];
   allProjects.sort(function (a, b) {
     const aFeatured = featured.includes(a.id) ? 1 : 0;
