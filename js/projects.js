@@ -53,4 +53,42 @@ window.PROJECTS = [
     repository:"https://github.com/AlhNobleman/SQL-Projects/tree/main/DATA-CLEANING-SQL",
     liveUrl:""
   }
+  ,
+  {
+    id:"power-bi-uiux-sales-analysis-full",
+    title:"Sales Analysis Dashboard - Power BI UI/UX Design",
+    category:"Full Projects",
+    year:"2026",
+    description:"A Power BI report focused on modern dashboard UI/UX design, with a polished landing page, page navigation, KPI cards, consistent visual hierarchy and interactive filtering.",
+    tools:["Power BI Desktop","Power Query","DAX"],
+    skills:["Dashboard UI/UX design","Visual hierarchy","Report navigation","KPI presentation","Interactive filtering"],
+    overview:"A Power BI report built as a practical exercise in modern dashboard UI/UX design. The focus is on creating a polished, navigable report experience through page layout, visual hierarchy, colour, KPI cards, navigation and interactive filtering.",
+    businessProblem:"A report can contain useful analysis but still be difficult to navigate or interpret when its layout, visual hierarchy and interactions are inconsistent.",
+    objectives:["Create a modern report layout with a consistent colour palette","Provide a landing page with navigation to detailed report sections","Present KPI cards and supporting visual summaries","Use sidebar navigation and slicers to explore the report","Maintain consistent styling across the Home and Period pages"],
+    process:["Designed the report layout and page hierarchy","Created a landing page and navigation to report sections","Used KPI cards and supporting visual summaries","Added sidebar navigation and slicers for exploration","Documented the Home and Period pages with exported screenshots"],
+    findings:["The README reports 1,125,788 units sold for September 2021 to December 2022","Gross sales are approximately $127.9M, net sales approximately $118.7M, cost of goods approximately $101.8M and profit approximately $16.9M"],
+    recommendations:["Validate the report measures against the underlying model before using the figures for business decisions","Continue refining navigation, accessibility and consistency across report pages"],
+    image:"https://raw.githubusercontent.com/AlhNobleman/Data-Analytics-Portfolio/main/POWER-BI-UIUX-SALES-ANALYSIS/Screenshots/Homepage.png",
+    repository:"https://github.com/AlhNobleman/Data-Analytics-Portfolio/tree/main/POWER-BI-UIUX-SALES-ANALYSIS",
+    liveUrl:""
+  },
+  {
+    id:"power-bi-uiux-sales-analysis-power-bi",
+    title:"Sales Analysis Dashboard - Power BI",
+    category:"Power BI",
+    year:"2026",
+    description:"Power BI workstream demonstrating dashboard layout, navigation, KPI presentation and interactive filtering.",
+    tools:["Power BI Desktop","Power Query","DAX"],
+    skills:["Power BI","Dashboard design","Report navigation","Interactive filtering"],
+    overview:"The Power BI report component of the Sales Analysis Dashboard - Power BI UI/UX Design project.",
+    businessProblem:"The report needs to present its analysis through a clear and navigable interface.",
+    objectives:["Present key report pages","Support navigation and interactive filtering"],
+    process:["Designed Home and Period pages","Added navigation, KPI cards and slicers"],
+    findings:["See the full project README for the reported dashboard figures and scope"],
+    recommendations:["Validate the underlying model and measures before relying on the report for business decisions"],
+    image:"https://raw.githubusercontent.com/AlhNobleman/Data-Analytics-Portfolio/main/POWER-BI-UIUX-SALES-ANALYSIS/Screenshots/Homepage.png",
+    repository:"https://github.com/AlhNobleman/Data-Analytics-Portfolio/tree/main/POWER-BI-UIUX-SALES-ANALYSIS",
+    liveUrl:""
+  }
+
 ];
