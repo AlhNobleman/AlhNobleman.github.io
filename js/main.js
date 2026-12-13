@@ -228,6 +228,11 @@
     });
   }
 
+  // Always show the saved catalogue immediately, with All Projects selected.
+  // GitHub discovery can then enrich and refresh the list in the background.
+  renderFilters();
+  renderProjects();
+
   if (projectDiscovery && typeof projectDiscovery.then === "function") {
     projectDiscovery.then((discoveredProjects) => {
       if (!Array.isArray(discoveredProjects)) return;
