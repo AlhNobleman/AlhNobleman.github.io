@@ -83,17 +83,10 @@
   let activeCategory = "All Projects";
   let searchTerm = "";
 
-  const categoryFor = (project, category) => {
-    if (category === "All Projects") return true;
-    if (category === "Full Projects") return project.category === "Full Projects";
-    if (category === "Others") return project.category === "Others" || !categories.includes(project.category);
-    const tools = (project.tools || []).map((tool) => String(tool).toLowerCase());
-    if (category === "Visualization") return tools.includes("tableau") || tools.includes("python") || tools.includes("visualization");
-    return tools.includes(category.toLowerCase());
-  };
+  const categoryFor = (project) => categories.includes(project.category) ? project.category : "Others";
   const countFor = (category) => category === "All Projects"
     ? projects.length
-    : projects.filter((project) => categoryFor(project, category)).length;
+    : projects.filter((project) => categoryFor(project) === category).length;
 
   // Delegate category clicks from the filter container so dynamically
   // rendered buttons respond reliably to taps on mobile browsers.
@@ -126,7 +119,7 @@
   function renderProjects() {
     if (!grid) return;
     const visible = sortProjects(projects).filter((project) => {
-      const categoryMatch = categoryFor(project, activeCategory);
+      const categoryMatch = activeCategory === "All Projects" || categoryFor(project) === activeCategory;
       const haystack = [project.title, project.description, project.category, ...(project.tools || []), ...(project.skills || [])].join(" ").toLowerCase();
       return categoryMatch && haystack.includes(searchTerm);
     });
@@ -138,7 +131,7 @@
       return `<article class="project-card" style="animation-delay:${Math.min(index * 45, 180)}ms">
         <div class="project-thumb">${thumb(project)}</div>
         <div class="project-card-body">
-          <div class="project-meta"><span class="project-category">${project.category === "Others" ? "OTHERS" : "FULL PROJECTS"}</span><span class="project-year">${project.year || "Ongoing"}</span></div>
+          <div class="project-meta"><span class="project-category">${categoryFor(project).toUpperCase()}</span><span class="project-year">${project.year || "Ongoing"}</span></div>
           <h3>${project.title}</h3>
           <p class="project-description">${project.description || ""}</p>
           <div class="project-tags">${tags}</div>
