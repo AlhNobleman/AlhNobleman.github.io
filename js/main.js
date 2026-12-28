@@ -209,7 +209,7 @@
         : "";
       return `<article class="cert-card">
         <button class="cert-preview-button" type="button" data-certificate-id="${cert.id}" aria-label="View ${cert.name}">
-          <img src="${cert.image}" alt="${cert.name} preview" loading="lazy" draggable="false">
+          ${cert.image.toLowerCase().endsWith(".pdf") ? '<span class="cert-pdf-placeholder" aria-hidden="true">PDF</span>' : '<img src="' + cert.image + '" alt="' + cert.name + ' preview" loading="lazy" draggable="false">'}
           <span>View certificate</span>
         </button>
         <div class="cert-card-copy"><span class="cert-kicker">CERTIFICATION</span><h3>${cert.name}</h3><p>${cert.issuer || ""}</p><span class="cert-date">${cert.date || ""}</span>${verify}</div>
@@ -221,8 +221,16 @@
         const cert = certifications.find((item) => item.id === button.dataset.certificateId);
         if (!cert || !certificateDialog || !certificatePreview || !certificateTitle) return;
         certificateTitle.textContent = cert.name;
-        certificatePreview.src = cert.image;
-        certificatePreview.alt = cert.name + " full certificate preview";
+        const pdfPreview = $("#certificate-preview-pdf");
+        if (cert.image.toLowerCase().endsWith(".pdf")) {
+          certificatePreview.hidden = true;
+          if (pdfPreview) { pdfPreview.hidden = false; pdfPreview.src = cert.image + "#toolbar=0&navpanes=0"; }
+        } else {
+          if (pdfPreview) { pdfPreview.hidden = true; pdfPreview.removeAttribute("src"); }
+          certificatePreview.hidden = false;
+          certificatePreview.src = cert.image;
+          certificatePreview.alt = cert.name + " full certificate preview";
+        }
         certificateDialog.showModal();
       });
     });
