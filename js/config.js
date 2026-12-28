@@ -32,6 +32,13 @@ window.CERTIFICATIONS = [
     image: "assets/certificates/Shomoye_Idris_Bsc_ Certificate.pdf"
   },
   {
+    id: "power-bi-modern-desktop-report",
+    name: "Power BI: Build a Designed Modern Desktop Report",
+    issuer: "Power BI",
+    date: "",
+    image: "assets/certificates/Power BI Build Designed Modern Desktop Report.pdf"
+  },
+  {
     id: "google-cybersecurity",
     name: "Google Cybersecurity Professional Certificate",
     issuer: "Google · Coursera",
