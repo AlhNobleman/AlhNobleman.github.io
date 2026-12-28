@@ -48,3 +48,8 @@
 /* Improve tap targeting for category filters on touch devices. */
 #project-filters{position:relative;z-index:2;pointer-events:auto}
 #project-filters .filter-button{position:relative;z-index:1;pointer-events:auto;touch-action:manipulation;cursor:pointer}
+
+
+/* Certificate PDF preview support. */
+.cert-preview-button .cert-pdf-placeholder{display:flex;align-items:center;justify-content:center;height:120px;background:var(--surface-2);color:var(--accent);font-size:24px;font-weight:800;letter-spacing:2px}
+.certificate-image-wrap iframe{display:block;width:100%;height:68vh;min-height:420px;border:0;background:#fff}
